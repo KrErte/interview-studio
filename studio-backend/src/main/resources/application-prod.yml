@@ -9,7 +9,7 @@ spring:
   datasource:
     url: ${DB_URL:jdbc:postgresql://postgres:5432/ai}
     username: ${DB_USER:ai}
-    password: ${DB_PASS:ai123}
+    password: ${DB_PASS}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -46,6 +46,9 @@ logging:
     org.hibernate.SQL: WARN
 
 app:
+  jwt:
+    # Required in production: no fallback, the app refuses to start without it
+    secret: ${JWT_SECRET}
   cors:
     # Set from env FRONTEND_BASE_URL, e.g. https://your-domain.com
     allowed-origins: ${FRONTEND_BASE_URL:https://your-domain.com}

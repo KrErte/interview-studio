@@ -8,7 +8,7 @@ services:
     environment:
       POSTGRES_DB: ai
       POSTGRES_USER: ai
-      POSTGRES_PASSWORD: ai123
+      POSTGRES_PASSWORD: ${DB_PASS:?Set DB_PASS in .env}
     volumes:
       - postgres_data:/var/lib/postgresql/data
     ports:
@@ -36,7 +36,7 @@ services:
       DB_URL: ${DB_URL:-jdbc:h2:mem:aiinterview-db}
       DB_USER: ${DB_USER:-sa}
       DB_PASS: ${DB_PASS:-}
-      JWT_SECRET: ${JWT_SECRET:-your-production-secret-key-min-32-characters}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (min 32 chars)}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-dummy-key}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-dummy-key}
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_test_dummy}
